@@ -1,0 +1,22 @@
+﻿@using WebApplication13.Areas.Admin.ViewModels.Reviews
+@using WebApplication13.Models
+@model CreateReviewVM
+<form asp-controller="Review" asp-action="Add" method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label for="Comment" class="form-label">Comment</label>
+        <input asp-for="@Model.Comment" type="text" class="form-control" id="comment">
+       
+    </div>
+    <select asp-for="ProductId" class="form-select" aria-label="Default select example">
+        <option disabled selected>Select Product</option>
+        @{
+            foreach (Product product in ViewBag.Products)
+            {
+                <option value="@product.Id">@product.Name</option>
+            }
+        }
+    </select>
+   
+
+    <button type="submit" class="btn btn-primary">Add</button>
+</form>

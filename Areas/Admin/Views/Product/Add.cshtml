@@ -1,0 +1,45 @@
+﻿@using WebApplication13.Areas.Admin.ViewModels.Products
+@using WebApplication13.Models
+@model CreateProductVM
+<form asp-controller="Product" asp-action="Add" method="post" enctype="multipart/form-data">
+    <div class="mb-3">
+        <label for="Name" class="form-label">Name</label>
+        <input asp-for="@Model.Name" type="text" class="form-control" id="name" >
+       
+    </div>
+    <div class="mb-3">
+        <label for="Price" class="form-label">Price</label>
+        <input asp-for="@Model.Price" type="number" class="form-control" id="price">
+       
+    </div>
+    <div class="mb-3">
+        <label for="Description" class="form-label">Description</label>
+        <input asp-for="@Model.Description" type="text" class="form-control" id="description">
+       
+    </div>
+    <div class="mb-3">
+        <label for="SKU" class="form-label">SKU</label>
+        <input asp-for="@Model.SKU" type="text" class="form-control" id="sku">
+       
+    </div>
+    <select asp-for="CategorIds" class="form-select" multiple aria-label="Multiple select Categories">
+    <option disabled selected>Select Category</option>
+    @{
+        foreach (Category category in ViewBag.Categories)
+        {
+            <option value="@category.Id">@category.Name</option>
+        }
+    }
+</select>
+    <select asp-for="TagIds" class="form-select" multiple aria-label="Multiple select Tags">
+        <option disabled selected>Select Tag</option>
+        @{
+            foreach (Tag tag in ViewBag.Tags)
+            {
+                <option value="@tag.Id">@tag.Name</option>
+            }
+        }
+    </select>
+
+    <button type="submit" class="btn btn-primary">Add</button>
+</form>

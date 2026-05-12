@@ -1,0 +1,64 @@
+﻿@using WebApplication13.Models
+@model List<Review>
+<a asp-controller="Review" asp-action="Add" class="btn btn-primary">Add</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Comment</th>
+            <th scope="col">Product Name</th>
+            <th scope="col">Deleted Status</th>
+            <th scope="col">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{
+            foreach (Review review in Model)
+            {
+                <tr>
+                    <th scope="row">1</th>
+                    <td>@review.Comment</td>
+                    <td input-for="@review.ProductId">@review.Product.Name</td>
+                    <td>@review.IsDeleted</td>
+                   
+
+                    <td>
+                        @if (@review.IsDeleted == false)
+                        {
+                            <span class-text="success">Active</span>
+                        }
+                        else
+                        {
+                            <span class-text="danger">InActive</span>
+                        }
+                    </td>
+                   
+                  
+                    <td>
+                        <a asp-controller="Review" asp-action="Update" asp-route-id="@review.Id" method="post" type="submit" class="btn btn-warning">Update</a>
+
+                  
+                        @if (review.IsDeleted == false)
+                        {
+                            <td>
+                                <form asp-controller="Review" asp-action="Delete" asp-route-id="@review.Id" method="post">
+                                    <button type="submit" class="btn btn-danger">Delete</button>
+                                </form>
+                            </td>
+                        }
+                        else
+                        {
+                            <td>
+                                <form asp-controller="Review" asp-action="Restore" asp-route-id="@review.Id" method="post">
+                                    <button type="submit" class="btn btn-success">Restore</button>
+                                </form>
+                            </td>
+                        }
+                    </td>
+                    
+                </tr>
+            }
+        }
+    </tbody>
+</table>
+

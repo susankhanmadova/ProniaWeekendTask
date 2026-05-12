@@ -1,0 +1,81 @@
+﻿@using WebApplication13.Models
+@model List<Product>
+<a asp-controller="Product" asp-action="Add" class="btn btn-primary">Add</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th scope="col">#</th>
+            <th scope="col">Name</th>
+            <th scope="col">Price</th>
+            <th scope="col">Description</th>
+            <th scope="col">Deleted Status</th>
+            <th scope="col">SKU</th>
+            <th scope="col">Categories</th>
+            <th scope="col">Tags</th>
+            <th scope="col">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @{ foreach(Product product in Model)
+        {
+        <tr>
+            <th scope="row">1</th>
+            <td>@product.Name</td>
+            <td>@product.Price</td>
+            <td>@product.Description</td>
+
+           <td>
+                        @if (@product.IsDeleted == false)
+                        {
+                           <span class-text="success">Active</span>
+                        }
+                        else
+                        {
+                            <span class-text="danger">InActive</span>
+                        }
+                    </td>
+                   
+            <td>@product.SKU</td>
+                    <td>
+                        @{
+                            foreach (Category category in product.Categories)
+                            {
+                                @category.Name
+                                <br />
+                            }
+                        }
+                    </td>
+
+            <td>
+                        @{
+                            foreach (Tag tag in product.Tags)
+                            {
+                                @tag.Name
+                                <br />
+                            }
+                        }
+            </td>
+                    <td> <a asp-controller="Product" asp-action="Update" asp-route-id="@product.Id" method="post" type="submit" class="btn btn-warning">Update</a>
+
+                  
+                        @if (product.IsDeleted == false)
+                        { <td>
+                            <form asp-controller="Product" asp-action="Delete" asp-route-id="@product.Id" method="post">
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                            </form>
+                            </td>
+                        }
+                        else
+                        {   <td>
+                            <form asp-controller="Product" asp-action="Restore" asp-route-id="@product.Id" method="post">
+                            <button type="submit" class="btn btn-success">Restore</button>
+                            </form>
+                            </td>
+                        }
+                    </td>
+                    
+        </tr>
+        }
+        }
+    </tbody>
+</table>
